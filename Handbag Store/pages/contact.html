@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handbag Store - Contact Us</title>
+    <link rel="stylesheet" href="../cssFile/globalStyles.css">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html">Aura Bags</a>
+        <button class="menu-toggle">☰</button>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-top: 0;">Get In Touch</h2>
+            <p style="text-align: center; margin-bottom: 30px;">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            
+            <form action="#" method="POST">
+                <div>
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                </div>
+                <div>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div>
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        <option value="general">General Inquiry</option>
+                        <option value="support">Customer Support</option>
+                        <option value="returns">Returns & Exchanges</option>
+                        <option value="wholesale">Wholesale</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" style="width: 100%; margin-top: 10px;" class="lg-button">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h2>Aura Bags</h2>
+                <p>Your destination for luxury handbags and accessories.</p>
+            </div>
+            <div>
+                <h2>Quick Links</h2>
+                <a href="../index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Bags. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../jsFile/jsFunctions.js"></script>
+</body>
+</html>

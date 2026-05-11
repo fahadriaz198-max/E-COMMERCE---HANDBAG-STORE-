@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Bags | Luxury Shopping Cart</title>
+    <!-- Use global styles for standard website nav/footer and fonts -->
+    <link rel="stylesheet" href="../cssFile/globalStyles.css">
+</head>
+<body class="cart-page">
+
+    <!-- Standard Website Navbar -->
+    <nav>
+        <a href="../index.html">Aura Bags</a>
+        <button class="menu-toggle">☰</button>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="cart.html" style="color: #d4af37;">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Signup</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cart Header Area -->
+    <section class="cart-hero">
+        <h1>Your Shopping Bag</h1>
+        <p>Review your selected luxury pieces before checkout.</p>
+    </section>
+
+    <!-- Main Dynamic Cart Container -->
+    <main class="cart-container">
+        
+        <!-- Empty Cart Display (Hidden normally, shown by JS logic if cart is empty) -->
+        <div class="empty-cart-view cart-glass">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <h2>Your bag is empty</h2>
+            <p>Explore our exclusive collections and find your perfect accessory.</p>
+            <a href="products.html" class="link-button">Continue Shopping</a>
+        </div>
+
+        <!-- Product Listing Array -->
+        <section class="cart-items-section cart-glass" id="cartItemsContainer">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product Details</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Item 1 -->
+                    <tr>
+                        <td>
+                            <div class="cart-product-info">
+                                <img src="../sources/product1.png" alt="Midnight Noir">
+                                <div class="cart-product-details">
+                                    <h4>Midnight Noir</h4>
+                                    <p>Color: Black / Size: Medium</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td><strong>$250.00</strong></td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn">+</button>
+                            </div>
+                        </td>
+                        <td><strong>$250.00</strong></td>
+                        <td>
+                            <button class="remove-btn" title="Remove item">
+                                <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                    <!-- Item 2 -->
+                    <tr>
+                        <td>
+                            <div class="cart-product-info">
+                                <img src="../sources/product2.png" alt="Desert Sand Tote">
+                                <div class="cart-product-details">
+                                    <h4>Desert Sand Tote</h4>
+                                    <p>Color: Beige / Size: Large</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td><strong>$180.00</strong></td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn">-</button>
+                                <input type="number" class="qty-input" value="2" min="1">
+                                <button class="qty-btn">+</button>
+                            </div>
+                        </td>
+                        <td><strong>$360.00</strong></td>
+                        <td>
+                            <button class="remove-btn" title="Remove item">
+                                <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Order Summary & Checkout -->
+        <aside class="cart-summary cart-glass" id="cartSummaryContainer">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>$610.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Shipping Estimate</span>
+                <strong>$15.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Tax</span>
+                <strong>$48.80</strong>
+            </div>
+            
+            <div class="promo-section">
+                <label style="font-size: 0.9rem; color: #777;">Gift Card or Promo Code</label>
+                <div class="promo-input-group">
+                    <input type="text" class="promo-input" placeholder="Enter code">
+                    <button class="btn-apply">Apply</button>
+                </div>
+            </div>
+
+            <div class="summary-row total">
+                <span>Estimated Total</span>
+                <span>$673.80</span>
+            </div>
+
+            <button class="checkout-btn">
+                <svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                Secure Checkout
+            </button>
+
+            <div class="shipping-info">
+                <svg style="width:16px;height:16px;fill:#d4af37" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                Complimentary shipping on orders over $500
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Up-sell Recommended Section -->
+    <section class="recommended-section">
+        <h2>You May Also Like</h2>
+        <div class="recommendation-grid">
+            <div class="rec-card">
+                <img src="../sources/product3.png" alt="Crimson Crossbody">
+                <h4>Crimson Crossbody</h4>
+                <div class="price">$140.00</div>
+                <button class="rec-btn">Add to Bag</button>
+            </div>
+            <!-- Using placeholders/existing source names for design -->
+            <div class="rec-card">
+                <img src="../sources/hero.png" alt="Ivory Clutch">
+                <h4>Ivory Evening Clutch</h4>
+                <div class="price">$195.00</div>
+                <button class="rec-btn">Add to Bag</button>
+            </div>
+            <div class="rec-card">
+                <img src="../sources/product1.png" alt="Sapphire Satchel">
+                <h4>Sapphire Satchel</h4>
+                <div class="price">$280.00</div>
+                <button class="rec-btn">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standard Website Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h2>Aura Bags</h2>
+                <p>Your destination for luxury handbags and accessories.</p>
+            </div>
+            <div>
+                <h2>Quick Links</h2>
+                <a href="../index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Bags. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Logic scripts -->
+    <script src="../jsFile/jsFunctions.js"></script>
+</body>
+</html>
